@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Día Perfecto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>🌟 Mi Día Perfecto 🌟</h1>
+    <button id="temaBtn">Cambiar Tema</button>
+  </header>
+
+  <main>
+    <!-- Sección de saludo -->
+    <section class="saludo">
+      <h2>¿Cómo te llamas?</h2>
+      <input type="text" id="nombreInput" placeholder="Escribe tu nombre..." />
+      <br />
+      <button id="saludarBtn">Saludar</button>
+      <p id="mensaje">Por favor, escribe tu nombre.</p>
+    </section>
+
+    <!-- Sección de imagen -->
+    <section class="imagen">
+      <h2>Imagen del día</h2>
+      <button id="mostrarBtn">Mostrar imagen</button>
+      <img id="foto" src="https://picsum.photos/400" alt="Imagen aleatoria" style="display: none;" />
+    </section>
+
+    <!-- Sección de likes -->
+    <section class="likes">
+      <h2>¿Te gusta esta página?</h2>
+      <button id="likeBtn">Me gusta</button>
+      <p id="contador">Likes: 0</p>
+    </section>
+  </main>
+
+  <footer>
+    Diseñado por msichaell andres pulido saldaña - © Todos los derechos reservados
+  </footer>
+
+  <script>
+    // Cambiar tema
+    const temaBtn = document.getElementById("temaBtn");
+    temaBtn.addEventListener("click", () => {
+      document.body.classList.toggle("oscuro");
+    });
+
+    // Saludo personalizado
+    const saludarBtn = document.getElementById("saludarBtn");
+    const nombreInput = document.getElementById("nombreInput");
+    const mensaje = document.getElementById("mensaje");
+    saludarBtn.addEventListener("click", () => {
+      const nombre = nombreInput.value.trim();
+      mensaje.textContent = nombre
+        ? `¡Hola, ${nombre}! 😊`
+        : "Por favor, escribe tu nombre.";
+    });
+
+    // Mostrar / ocultar imagen
+    const mostrarBtn = document.getElementById("mostrarBtn");
+    const foto = document.getElementById("foto");
+    mostrarBtn.addEventListener("click", () => {
+      if (foto.style.display === "none") {
+        foto.style.display = "block";
+        foto.src = `https://picsum.photos/400?random=${Math.random()}`;
+        mostrarBtn.textContent = "Ocultar imagen";
+      } else {
+        foto.style.display = "none";
+        mostrarBtn.textContent = "Mostrar imagen";
+      }
+    });
+
+    // Contador de likes
+    const likeBtn = document.getElementById("likeBtn");
+    const contador = document.getElementById("contador");
+    let likes = 0;
+    likeBtn.addEventListener("click", () => {
+      likes++;
+      contador.textContent = `Likes: ${likes}`;
+    });
+  </script>
+
+</body>
+</html>
